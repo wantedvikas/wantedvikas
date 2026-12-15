@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="150" viewBox="0 0 410 150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<rect x=".5" y=".5" width="409" height="149" rx="12" fill="#0C1024" stroke="#1E2747"/><rect x="22" y="22" width="4" height="18" fill="#5D80F2"/>
+<text x="34" y="36" font-size="15" font-weight="700" fill="#E6EDFF">tiny-sd-webgpu</text><text x="22" y="66" font-size="12.5" fill="#8C97B8">100% client-side Text-to-Image &amp; 2x Upscaling</text><text x="22" y="85" font-size="12.5" fill="#8C97B8">studio running locally in the browser via WebGPU &amp;</text><text x="22" y="104" font-size="12.5" fill="#8C97B8">ONNX Runtime Web (&lt;500 MB quantized Tiny-SD).</text>
+<circle cx="27" cy="127" r="5" fill="#5D80F2"/><text x="38" y="131" font-size="12" fill="#98B2FA">TypeScript</text><text x="388" y="131" font-size="12" text-anchor="end" fill="#8C97B8">★ 0</text></svg>
