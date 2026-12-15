@@ -1,7 +1,7 @@
 // Builds the profile cards (cards/*.svg) from live GitHub data. Run: node gen.mjs  (needs the gh CLI, signed in or GH_TOKEN set)
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const LOGIN = 'wantedvikas';
 const W = 840;
@@ -60,15 +60,13 @@ const q = `query($login:String!){user(login:$login){name bio location createdAt
 const u = JSON.parse(execFileSync('gh', ['api', 'graphql', '-f', `query=${q}`, '-F', `login=${LOGIN}`], { encoding: 'utf8' })).data.user;
 const repos = u.repositories.nodes;
 
-// 1. Header: pixelated, blue-tinted avatar + pixel name
-const av = Buffer.from(await (await fetch(`https://avatars.githubusercontent.com/${LOGIN}?s=28`)).arrayBuffer()).toString('base64');
-const tint = [0.2126, 0.7152, 0.0722].map((k) => k); // luminance → blue duotone
-const mat = [[0.42, 0.06], [0.55, 0.12], [1.05, 0.3]].map(([g, o]) => `${tint.map((k) => (k * g).toFixed(3)).join(' ')} 0 ${o}`).join(' ') + ' 0 0 0 1 0';
-let grid = '';
-for (let i = 1; i < 28; i++) grid += `<path d="M${28 + i * 7.5} 28v210M28 ${28 + i * 7.5}h210" stroke="${C.bg}" stroke-width="1.2"/>`;
+// 1. Header: photo redrawn as small blue pixels (avatar.json: one digit per pixel, 0 = background, 1 dark … 6 bright; made once from the avatar)
+const A = JSON.parse(readFileSync(new URL('avatar.json', import.meta.url), 'utf8'));
+const cell = 210 / A.n, dot = (cell - 0.7).toFixed(2), paths = ['', '', '', '', '', ''];
+A.rows.forEach((row, y) => [...row].forEach((v, x) => { if (v !== '0') paths[v - 1] += `M${(28 + x * cell).toFixed(2)} ${(28 + y * cell).toFixed(2)}h${dot}v${dot}h-${dot}z`; }));
+const photo = [C.b700, C.ink, C.blue, C.b300, C.b200, C.b100].map((f, i) => `<path class="in" style="animation-delay:${(0.1 + i * 0.12).toFixed(2)}s" fill="${f}" d="${paths[i]}"/>`).join('');
 save('header', svg(266, `
-<defs><filter id="blue"><feColorMatrix type="matrix" values="${mat}"/></filter><clipPath id="r"><rect x="28" y="28" width="210" height="210" rx="10"/></clipPath></defs>
-<g clip-path="url(#r)"><image href="data:image/png;base64,${av}" x="28" y="28" width="210" height="210" filter="url(#blue)" style="image-rendering:pixelated" image-rendering="optimizeSpeed"/>${grid}</g>
+${photo}
 ${pixelWord('VIKAS', 272, 40, 15)}
 <text x="272" y="182" font-size="16" class="t in" style="animation-delay:.9s">${esc(u.name)} · builds AI tools that run on your own chip</text>
 <text x="272" y="210" font-size="13" class="d in" style="animation-delay:1.1s"><tspan fill="${C.blue}">■</tspan> ${esc(u.location || '')}   <tspan fill="${C.blue}">■</tspan> quietchip.com   <tspan fill="${C.blue}">■</tspan> on GitHub since ${u.createdAt.slice(0, 4)}</text>
