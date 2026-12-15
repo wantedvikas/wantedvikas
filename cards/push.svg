@@ -7,5 +7,5 @@
 </style>
 <rect x=".5" y=".5" width="839" height="95" rx="12" fill="#0C1024" stroke="#1E2747"/>
 <text x="28" y="40" font-size="14" class="t"><tspan fill="#5D80F2">$</tspan> git push origin main</text>
-<text x="28" y="66" font-size="13" class="d">Writing objects: 100% (15/15), done.</text>
+<text x="28" y="66" font-size="13" class="d">Writing objects: 100% (16/16), done.</text>
 <rect x="420" y="55" width="392" height="12" rx="3" fill="#161D3A"/><rect x="420" y="55" width="392" height="12" rx="3" fill="#5D80F2"><animate attributeName="width" from="0" to="392" dur="2.4s" fill="freeze"/></rect></svg>
