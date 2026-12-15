@@ -27,12 +27,19 @@ const svg = (h, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" h
 <style>
 .t{fill:${C.text}}.d{fill:${C.dim}}.b{fill:${C.blue}}.l{fill:${C.b300}}
 .in{opacity:0;animation:in .5s ease forwards}@keyframes in{to{opacity:1}}
+.sl{opacity:0;animation:sl .5s ease forwards}@keyframes sl{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.in,.cur,.grow{animation:none!important;opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.in,.sl,.pop,.cur,.grow{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 <rect x=".5" y=".5" width="${W - 1}" height="${h - 1}" rx="12" fill="${C.bg}" stroke="${C.line}"/>
 ${body}</svg>`;
 const head = (y, label, cmd) => `<rect x="28" y="${y - 10}" width="10" height="10" fill="${C.blue}"/><text x="46" y="${y}" font-size="15" font-weight="700" class="t">${label}</text><text x="${54 + label.length * 9.2}" y="${y}" font-size="13" class="d">${esc(cmd)}</text>`;
+// A number that counts up from 0: one <text> per frame, each shown for its moment with SMIL <set>.
+const countUp = (v, begin, dur, attrs, fmt = (n) => n.toLocaleString('en')) => {
+  const F = 14, vals = [...new Set(Array.from({ length: F + 1 }, (_, k) => Math.round(v * (1 - (1 - k / F) ** 3))))], step = dur / (vals.length - 1 || 1);
+  return vals.map((n, k) => `<text ${attrs} opacity="0">${fmt(n)}<set attributeName="opacity" to="1" begin="${(begin + k * step).toFixed(2)}s"/>${k < vals.length - 1 ? `<set attributeName="opacity" to="0" begin="${(begin + (k + 1) * step).toFixed(2)}s"/>` : ''}</text>`).join('');
+};
 const save = (name, s) => writeFileSync(new URL(`cards/${name}.svg`, import.meta.url), s);
 
 // 5×7 pixel font, only the letters the name needs (add more rows here to change the name)
@@ -78,7 +85,7 @@ ${pixelWord('VIKAS', 272, 40, 15)}
 const rows = LOG.map(([date, msg], i) => {
   const y = 72 + i * 26, hash = createHash('sha1').update(msg).digest('hex').slice(0, 7);
   const tag = i === 0 ? `<tspan fill="${C.b300}">(HEAD → main) </tspan>` : '';
-  return `<g class="in" style="animation-delay:${(0.2 + i * 0.12).toFixed(2)}s"><circle cx="44" cy="${y - 4}" r="5" fill="${i === 0 ? C.blue : C.bg}" stroke="${C.blue}" stroke-width="2"/>
+  return `<g class="sl" style="animation-delay:${(0.2 + i * 0.12).toFixed(2)}s"><circle cx="44" cy="${y - 4}" r="5" fill="${i === 0 ? C.blue : C.bg}" stroke="${C.blue}" stroke-width="2"/>
 <text x="62" y="${y}" font-size="13"><tspan fill="${C.blue}">${hash}</tspan>  ${tag}<tspan class="t">${esc(msg)}</tspan></text><text x="${W - 28}" y="${y}" font-size="12" text-anchor="end" class="d">${date}</text></g>`;
 }).join('\n');
 save('about', svg(72 + LOG.length * 26 + 6, `${head(38, 'about', 'git log --graph --oneline')}
@@ -87,14 +94,14 @@ save('about', svg(72 + LOG.length * 26 + 6, `${head(38, 'about', 'git log --grap
 // 3. Stack
 const STACK = ['TypeScript', 'JavaScript', 'Svelte', 'Astro', 'Next.js', 'Node.js', 'Python', 'Swift', 'ONNX', 'WebGPU', 'CSS', 'Vercel'];
 const tiles = STACK.map((s, i) => { const x = 28 + (i % 6) * 133, y = 60 + Math.floor(i / 6) * 58;
-  return `<g class="in" style="animation-delay:${(0.1 + i * 0.05).toFixed(2)}s"><rect x="${x}" y="${y}" width="122" height="46" rx="8" fill="${C.empty}" stroke="${C.line}"/><rect x="${x + 12}" y="${y + 14}" width="18" height="18" rx="4" fill="${C.blue}"/><text x="${x + 21}" y="${y + 27}" font-size="10" font-weight="700" text-anchor="middle" fill="${C.bg}">${esc(s.slice(0, 2))}</text><text x="${x + 40}" y="${y + 28}" font-size="13" class="t">${esc(s)}</text></g>`; }).join('');
+  return `<g class="pop" style="animation-delay:${(0.3 + i * 0.07).toFixed(2)}s"><rect x="${x}" y="${y}" width="122" height="46" rx="8" fill="${C.empty}" stroke="${C.line}"/><rect x="${x + 12}" y="${y + 14}" width="18" height="18" rx="4" fill="${C.blue}"/><text x="${x + 21}" y="${y + 27}" font-size="10" font-weight="700" text-anchor="middle" fill="${C.bg}">${esc(s.slice(0, 2))}</text><text x="${x + 40}" y="${y + 28}" font-size="13" class="t">${esc(s)}</text></g>`; }).join('');
 save('stack', svg(186, `${head(38, 'stack', 'ls ~/stack | wc -l  → ' + STACK.length)}${tiles}`));
 
 // 4. Stats + languages
 const st = [['commits', u.contributionsCollection.totalCommitContributions], ['PRs', u.pullRequests.totalCount], ['issues', u.issues.totalCount], ['stars', repos.reduce((a, r) => a + r.stargazerCount, 0)], ['repos', u.repositories.totalCount]];
 const max = Math.max(...st.map(([, v]) => Math.sqrt(v)), 1);
 const bars = st.map(([k, v], i) => { const h = Math.max(6, (Math.sqrt(v) / max) * 150), x = 40 + i * 74, y = 230 - h;
-  return `<rect x="${x}" y="${y}" width="50" height="${h}" rx="3" fill="${i ? C.ink : C.blue}"><animate attributeName="height" from="0" to="${h}" dur=".9s" begin="${0.1 + i * 0.1}s" fill="freeze"/><animate attributeName="y" from="230" to="${y}" dur=".9s" begin="${0.1 + i * 0.1}s" fill="freeze"/></rect><text x="${x + 25}" y="${y - 8}" font-size="14" font-weight="700" text-anchor="middle" class="t">${v.toLocaleString('en')}</text><text x="${x + 25}" y="252" font-size="12" text-anchor="middle" class="d">${k}</text>`; }).join('');
+  return `<rect x="${x}" y="${y}" width="50" height="${h}" rx="3" fill="${i ? C.ink : C.blue}"><animate attributeName="height" from="0" to="${h}" dur=".9s" begin="${0.1 + i * 0.1}s" fill="freeze"/><animate attributeName="y" from="230" to="${y}" dur=".9s" begin="${0.1 + i * 0.1}s" fill="freeze"/></rect>${countUp(v, 0.1 + i * 0.1, 0.9, `x="${x + 25}" y="${y - 8}" font-size="14" font-weight="700" text-anchor="middle" class="t"`)}<text x="${x + 25}" y="252" font-size="12" text-anchor="middle" class="d">${k}</text>`; }).join('');
 const lang = {};
 for (const r of repos) for (const e of r.languages.edges) lang[e.node.name] = (lang[e.node.name] || 0) + e.size;
 const tot = Object.values(lang).reduce((a, b) => a + b, 0) || 1;
@@ -102,8 +109,8 @@ let top = Object.entries(lang).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, 
 const shades = [C.blue, C.ink, C.b300, C.b200, C.b700];
 const counts = top.map(([, p]) => Math.round(p * 100)); counts.push(Math.max(0, 100 - counts.reduce((a, b) => a + b, 0)));
 let cells = '', k = 0;
-counts.forEach((n, li) => { for (let j = 0; j < n && k < 100; j++, k++) cells += `<rect x="${448 + (k % 10) * 17}" y="${72 + Math.floor(k / 10) * 17}" width="14" height="14" rx="2" fill="${shades[li] || C.empty}"/>`; });
-const legend = top.map(([n, p], i) => `<rect x="636" y="${84 + i * 24}" width="10" height="10" fill="${shades[i]}"/><text x="654" y="${93 + i * 24}" font-size="13" class="t">${esc(n)}</text><text x="${W - 28}" y="${93 + i * 24}" font-size="13" text-anchor="end" class="d">${(p * 100).toFixed(1)}%</text>`).join('');
+counts.forEach((n, li) => { for (let j = 0; j < n && k < 100; j++, k++) cells += `<rect class="in" style="animation-delay:${(0.4 + k * 0.014).toFixed(3)}s" x="${448 + (k % 10) * 17}" y="${72 + Math.floor(k / 10) * 17}" width="14" height="14" rx="2" fill="${shades[li] || C.empty}"/>`; });
+const legend = top.map(([n, p], i) => `<g class="sl" style="animation-delay:${(0.6 + i * 0.15).toFixed(2)}s"><rect x="636" y="${84 + i * 24}" width="10" height="10" fill="${shades[i]}"/><text x="654" y="${93 + i * 24}" font-size="13" class="t">${esc(n)}</text><text x="${W - 28}" y="${93 + i * 24}" font-size="13" text-anchor="end" class="d">${(p * 100).toFixed(1)}%</text></g>`).join('');
 save('stats', svg(276, `${head(38, 'stats', 'last 12 months')}${bars}
 <text x="448" y="60" font-size="13" class="d">languages · public repos</text>${cells}${legend}`));
 
@@ -112,14 +119,14 @@ const days = u.contributionsCollection.contributionCalendar.weeks.flatMap((w) =>
 const lvl = { NONE: C.empty, FIRST_QUARTILE: C.b700, SECOND_QUARTILE: C.ink, THIRD_QUARTILE: C.blue, FOURTH_QUARTILE: C.b300 };
 let heat = '', longest = 0, run = 0;
 u.contributionsCollection.contributionCalendar.weeks.forEach((w, wi) => w.contributionDays.forEach((d) => {
-  heat += `<rect x="${64 + wi * 14}" y="${70 + new Date(d.date).getUTCDay() * 14}" width="11" height="11" rx="2" fill="${lvl[d.contributionLevel]}"/>`;
+  heat += `<rect class="in" style="animation-delay:${(0.2 + wi * 0.045).toFixed(3)}s" x="${64 + wi * 14}" y="${70 + new Date(d.date).getUTCDay() * 14}" width="11" height="11" rx="2" fill="${lvl[d.contributionLevel]}"/>`;
 }));
 for (const d of days) { run = d.contributionCount ? run + 1 : 0; longest = Math.max(longest, run); }
 let cur = 0; const rev = [...days].reverse(); if (!rev[0].contributionCount) rev.shift(); for (const d of rev) { if (!d.contributionCount) break; cur++; }
 const total = u.contributionsCollection.contributionCalendar.totalContributions;
 const dn = ['', 'Mon', '', 'Wed', '', 'Fri', ''].map((t, i) => t && `<text x="28" y="${80 + i * 14}" font-size="10" class="d">${t}</text>`).join('');
 save('streak', svg(222, `${head(38, 'streak', 'git log --since="1 year ago" | wc -l')}${dn}${heat}
-<text x="64" y="200" font-size="13" class="t"><tspan fill="${C.b300}" font-weight="700">${total.toLocaleString('en')}</tspan> contributions   <tspan fill="${C.b300}" font-weight="700">${cur}</tspan> day current streak   <tspan fill="${C.b300}" font-weight="700">${longest}</tspan> day longest</text>`));
+<text x="64" y="200" font-size="13" class="t in" style="animation-delay:2.7s"><tspan fill="${C.b300}" font-weight="700">${total.toLocaleString('en')}</tspan> contributions   <tspan fill="${C.b300}" font-weight="700">${cur}</tspan> day current streak   <tspan fill="${C.b300}" font-weight="700">${longest}</tspan> day longest</text>`));
 
 // 6. Project cards (one SVG each so every card can link to its repo)
 const wrap = (s, n) => { const out = []; let line = ''; for (const w of s.split(' ')) { if ((line + ' ' + w).trim().length > n) { out.push(line.trim()); line = w; } else line += ' ' + w; } out.push(line.trim()); return out.slice(0, 3).map((l, i, a) => (i === 2 && a.length === 3 && s.length > 3 * n ? l.slice(0, n - 1) + '…' : l)); };
@@ -128,14 +135,17 @@ const pins = PINS.map((n) => byName[n]).filter(Boolean);
 pins.forEach((r, i) => {
   const lines = wrap(r.description || '', 50).map((l, j) => `<text x="22" y="${66 + j * 19}" font-size="12.5" fill="${C.dim}">${esc(l)}</text>`).join('');
   writeFileSync(new URL(`cards/repo-${i + 1}.svg`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="410" height="150" viewBox="0 0 410 150" font-family="${FONT}">
+<style>.pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .55s cubic-bezier(.3,1.6,.5,1) ${(0.2 + i * 0.18).toFixed(2)}s forwards}@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.pop{animation:none;opacity:1}}</style><g class="pop">
 <rect x=".5" y=".5" width="409" height="149" rx="12" fill="${C.bg}" stroke="${C.line}"/><rect x="22" y="22" width="4" height="18" fill="${C.blue}"/>
 <text x="34" y="36" font-size="15" font-weight="700" fill="${C.text}">${esc(r.name)}</text>${lines}
-<circle cx="27" cy="127" r="5" fill="${C.blue}"/><text x="38" y="131" font-size="12" fill="${C.b300}">${esc(r.primaryLanguage?.name || '')}</text><text x="388" y="131" font-size="12" text-anchor="end" fill="${C.dim}">★ ${r.stargazerCount}</text></svg>`);
+<circle cx="27" cy="127" r="5" fill="${C.blue}"/><text x="38" y="131" font-size="12" fill="${C.b300}">${esc(r.primaryLanguage?.name || '')}</text><text x="388" y="131" font-size="12" text-anchor="end" fill="${C.dim}">★ ${r.stargazerCount}</text></g></svg>`);
 });
 
 // 7. Footer: git push progress bar
 save('push', svg(96, `<text x="28" y="40" font-size="14" class="t"><tspan fill="${C.blue}">$</tspan> git push origin main</text>
-<text x="28" y="66" font-size="13" class="d">Writing objects: 100% (${u.repositories.totalCount}/${u.repositories.totalCount}), done.</text>
-<rect x="420" y="55" width="392" height="12" rx="3" fill="${C.empty}"/><rect x="420" y="55" width="392" height="12" rx="3" fill="${C.blue}"><animate attributeName="width" from="0" to="392" dur="2.4s" fill="freeze"/></rect>`));
+<text x="28" y="66" font-size="13" class="d">Writing objects:</text>
+${countUp(100, 0, 2.4, 'x="204" y="66" font-size="13" text-anchor="end" fill="' + C.b300 + '"', (n) => n + '%')}
+<text x="214" y="66" font-size="13" class="d">(${u.repositories.totalCount}/${u.repositories.totalCount})</text><text x="290" y="66" font-size="13" fill="${C.blue}" class="in" style="animation-delay:2.5s">done.</text>
+<rect x="420" y="55" width="392" height="12" rx="3" fill="${C.empty}"/><rect x="420" y="55" width="392" height="12" rx="3" fill="${C.blue}"><animate attributeName="width" from="0" to="392" dur="2.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .3 1"/></rect>`));
 
 console.log('cards written:', pins.length, 'repos,', total, 'contributions');

@@ -2,28 +2,30 @@
 <style>
 .t{fill:#E6EDFF}.d{fill:#8C97B8}.b{fill:#5D80F2}.l{fill:#98B2FA}
 .in{opacity:0;animation:in .5s ease forwards}@keyframes in{to{opacity:1}}
+.sl{opacity:0;animation:sl .5s ease forwards}@keyframes sl{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.in,.cur,.grow{animation:none!important;opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.in,.sl,.pop,.cur,.grow{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 <rect x=".5" y=".5" width="839" height="337" rx="12" fill="#0C1024" stroke="#1E2747"/>
 <rect x="28" y="28" width="10" height="10" fill="#5D80F2"/><text x="46" y="38" font-size="15" font-weight="700" class="t">about</text><text x="100" y="38" font-size="13" class="d">git log --graph --oneline</text>
-<path d="M44 68V302" stroke="#273C8D" stroke-width="2"/><g class="in" style="animation-delay:0.20s"><circle cx="44" cy="68" r="5" fill="#5D80F2" stroke="#5D80F2" stroke-width="2"/>
+<path d="M44 68V302" stroke="#273C8D" stroke-width="2"/><g class="sl" style="animation-delay:0.20s"><circle cx="44" cy="68" r="5" fill="#5D80F2" stroke="#5D80F2" stroke-width="2"/>
 <text x="62" y="72" font-size="13"><tspan fill="#5D80F2">a76c157</tspan>  <tspan fill="#98B2FA">(HEAD → main) </tspan><tspan class="t">feat: Hinglish → English translator in the browser</tspan></text><text x="812" y="72" font-size="12" text-anchor="end" class="d">2026-12-11</text></g>
-<g class="in" style="animation-delay:0.32s"><circle cx="44" cy="94" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
+<g class="sl" style="animation-delay:0.32s"><circle cx="44" cy="94" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
 <text x="62" y="98" font-size="13"><tspan fill="#5D80F2">8232323</tspan>  <tspan class="t">feat: 11 MB NSFW image classifier for WebGPU</tspan></text><text x="812" y="98" font-size="12" text-anchor="end" class="d">2026-12-08</text></g>
-<g class="in" style="animation-delay:0.44s"><circle cx="44" cy="120" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
+<g class="sl" style="animation-delay:0.44s"><circle cx="44" cy="120" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
 <text x="62" y="124" font-size="13"><tspan fill="#5D80F2">6263eaf</tspan>  <tspan class="t">feat: Tiny-SD text-to-image + 2x upscaling on WebGPU</tspan></text><text x="812" y="124" font-size="12" text-anchor="end" class="d">2026-12-07</text></g>
-<g class="in" style="animation-delay:0.56s"><circle cx="44" cy="146" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
+<g class="sl" style="animation-delay:0.56s"><circle cx="44" cy="146" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
 <text x="62" y="150" font-size="13"><tspan fill="#5D80F2">c1f24ad</tspan>  <tspan class="t">launch: quietchip.com, 697 AI tools that run on your own chip</tspan></text><text x="812" y="150" font-size="12" text-anchor="end" class="d">2026-12-04</text></g>
-<g class="in" style="animation-delay:0.68s"><circle cx="44" cy="172" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
+<g class="sl" style="animation-delay:0.68s"><circle cx="44" cy="172" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
 <text x="62" y="176" font-size="13"><tspan fill="#5D80F2">2219234</tspan>  <tspan class="t">feat: instadm, comment-to-DM for Instagram reels</tspan></text><text x="812" y="176" font-size="12" text-anchor="end" class="d">2026-11-23</text></g>
-<g class="in" style="animation-delay:0.80s"><circle cx="44" cy="198" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
+<g class="sl" style="animation-delay:0.80s"><circle cx="44" cy="198" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
 <text x="62" y="202" font-size="13"><tspan fill="#5D80F2">976ad59</tspan>  <tspan class="t">feat: fundscope, a native macOS mutual-fund app</tspan></text><text x="812" y="202" font-size="12" text-anchor="end" class="d">2026-11-08</text></g>
-<g class="in" style="animation-delay:0.92s"><circle cx="44" cy="224" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
+<g class="sl" style="animation-delay:0.92s"><circle cx="44" cy="224" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
 <text x="62" y="228" font-size="13"><tspan fill="#5D80F2">22d75cb</tspan>  <tspan class="t">feat: agentlaunch, a SaaS starter coding agents can work with</tspan></text><text x="812" y="228" font-size="12" text-anchor="end" class="d">2026-11-05</text></g>
-<g class="in" style="animation-delay:1.04s"><circle cx="44" cy="250" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
+<g class="sl" style="animation-delay:1.04s"><circle cx="44" cy="250" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
 <text x="62" y="254" font-size="13"><tspan fill="#5D80F2">49fc38f</tspan>  <tspan class="t">npm: strip-debug, removes console and debugger calls</tspan></text><text x="812" y="254" font-size="12" text-anchor="end" class="d">2017-09-28</text></g>
-<g class="in" style="animation-delay:1.16s"><circle cx="44" cy="276" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
+<g class="sl" style="animation-delay:1.16s"><circle cx="44" cy="276" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
 <text x="62" y="280" font-size="13"><tspan fill="#5D80F2">eaf695c</tspan>  <tspan class="t">css: Flat CSS3 Buttons</tspan></text><text x="812" y="280" font-size="12" text-anchor="end" class="d">2014-01-20</text></g>
-<g class="in" style="animation-delay:1.28s"><circle cx="44" cy="302" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
+<g class="sl" style="animation-delay:1.28s"><circle cx="44" cy="302" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
 <text x="62" y="306" font-size="13"><tspan fill="#5D80F2">920006a</tspan>  <tspan class="t">init: web developer, India</tspan></text><text x="812" y="306" font-size="12" text-anchor="end" class="d">2011-06-29</text></g></svg>

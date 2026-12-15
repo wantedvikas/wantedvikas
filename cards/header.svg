@@ -2,8 +2,10 @@
 <style>
 .t{fill:#E6EDFF}.d{fill:#8C97B8}.b{fill:#5D80F2}.l{fill:#98B2FA}
 .in{opacity:0;animation:in .5s ease forwards}@keyframes in{to{opacity:1}}
+.sl{opacity:0;animation:sl .5s ease forwards}@keyframes sl{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.in,.cur,.grow{animation:none!important;opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.in,.sl,.pop,.cur,.grow{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 <rect x=".5" y=".5" width="839" height="265" rx="12" fill="#0C1024" stroke="#1E2747"/>
 
