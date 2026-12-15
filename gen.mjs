@@ -62,9 +62,11 @@ const repos = u.repositories.nodes;
 
 // 1. Header: photo redrawn as small blue pixels (avatar.json: one digit per pixel, 0 = background, 1 dark … 6 bright; made once from the avatar)
 const A = JSON.parse(readFileSync(new URL('avatar.json', import.meta.url), 'utf8'));
-const cell = 210 / A.n, dot = (cell - 0.7).toFixed(2), paths = ['', '', '', '', '', ''];
+const cell = 210 / A.n, dot = (cell - 0.45).toFixed(2), paths = Array(A.levels).fill('');
 A.rows.forEach((row, y) => [...row].forEach((v, x) => { if (v !== '0') paths[v - 1] += `M${(28 + x * cell).toFixed(2)} ${(28 + y * cell).toFixed(2)}h${dot}v${dot}h-${dot}z`; }));
-const photo = [C.b700, C.ink, C.blue, C.b300, C.b200, C.b100].map((f, i) => `<path class="in" style="animation-delay:${(0.1 + i * 0.12).toFixed(2)}s" fill="${f}" d="${paths[i]}"/>`).join('');
+// dark → light blue ramp; the darkest step stays well above the card colour so glasses and beard still read
+const ramp = ['#22357F', '#2C47A8', '#3D5FD6', '#5D80F2', '#7E9BF6', '#98B2FA', '#BED0FE', '#E6EDFF'];
+const photo = paths.map((d, i) => `<path class="in" style="animation-delay:${(0.1 + i * 0.08).toFixed(2)}s" fill="${ramp[Math.round((i * (ramp.length - 1)) / (A.levels - 1))]}" d="${d}"/>`).join('');
 save('header', svg(266, `
 ${photo}
 ${pixelWord('VIKAS', 272, 40, 15)}
