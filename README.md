@@ -2,10 +2,12 @@
 
 <a href="https://wantedvikas.github.io/fireblood/"><img src="cards/shot-fireblood.svg" width="100%" alt="FireBlood, a fire and explosion studio in your browser"></a>
 
+<a href="https://wantedvikas.github.io/faceblood/"><img src="cards/shot-faceblood.svg" width="100%" alt="FaceBlood: pull a 3D head, and the face in your photo follows. The face shown is computer-made."></a>
+
 <a href="https://wantedvikas.github.io/solidblood/"><img src="cards/shot-solidblood.svg" width="49%" alt="SolidBlood, an open 3D studio for the web"></a>
 <a href="https://wantedvikas.github.io/animablood/"><img src="cards/shot-animablood.svg" width="49%" alt="AnimaBlood, an open animation studio for the web"></a>
 
-<img src="cards/about.svg" width="100%" alt="About me as a git log: from web developer in 2011 to launching quietchip.com, 697 AI tools that run on your own chip, four tools written in Blood in 2026, and FireBlood in 2027.">
+<img src="cards/about.svg" width="100%" alt="About me as a git log: from web developer in 2011 to launching quietchip.com, 697 AI tools that run on your own chip, four tools written in Blood in 2026, and FaceBlood and FireBlood in 2027.">
 
 <img src="cards/stack.svg" width="100%" alt="Stack: Blood, TypeScript, JavaScript, Rust, Python, Swift, Svelte, Astro, Next.js, Node.js, WebAssembly, WebGPU, ONNX, CSS, Vercel.">
 

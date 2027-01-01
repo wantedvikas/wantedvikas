@@ -8,11 +8,12 @@ const LOGIN = 'wantedvikas';
 const W = 840;
 const C = { bg: '#0E0507', line: '#3A1219', text: '#FFF0EC', dim: '#B58D8D', red: '#E5182B', ink: '#A50F20', soft: '#FF8A84', pale: '#FFD5CE', dark: '#5E0B17', empty: '#220B10' };
 const FONT = `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
-const SHOTS = [['fireblood', 840, 300], ['solidblood', 410, 215], ['animablood', 410, 215]]; // picture cards, from shots/*.jpg
+const SHOTS = [['fireblood', 840, 300], ['faceblood', 840, 280], ['solidblood', 410, 215], ['animablood', 410, 215]]; // picture cards, from shots/*.jpg
 const PINS = ['gifblood', 'lighten', 'quietchip-hinglish-to-english', 'tiny-sd-webgpu', 'quietchip-nsfw-tiny-onnx', 'instadm', 'fundscope', 'agentlaunch'];
 // Newest first; edit these lines to tell your story.
 const LOG = [
   ['2027-01-01', 'feat: FireBlood, a fire and explosion studio in the browser'],
+  ['2027-01-01', 'feat: FaceBlood, change the expression in a photo'],
   ['2026-12-31', 'feat: SolidBlood, an open 3D studio for the web'],
   ['2026-12-31', 'feat: AnimaBlood, an open animation studio'],
   ['2026-12-31', 'feat: GifBlood, small sharp GIFs from any video'],
