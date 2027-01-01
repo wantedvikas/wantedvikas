@@ -8,10 +8,11 @@ const LOGIN = 'wantedvikas';
 const W = 840;
 const C = { bg: '#0E0507', line: '#3A1219', text: '#FFF0EC', dim: '#B58D8D', red: '#E5182B', ink: '#A50F20', soft: '#FF8A84', pale: '#FFD5CE', dark: '#5E0B17', empty: '#220B10' };
 const FONT = `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
-const SHOTS = ['solidblood', 'animablood']; // picture cards, from shots/*.jpg
+const SHOTS = [['fireblood', 840, 300], ['solidblood', 410, 215], ['animablood', 410, 215]]; // picture cards, from shots/*.jpg
 const PINS = ['gifblood', 'lighten', 'quietchip-hinglish-to-english', 'tiny-sd-webgpu', 'quietchip-nsfw-tiny-onnx', 'instadm', 'fundscope', 'agentlaunch'];
 // Newest first; edit these lines to tell your story.
 const LOG = [
+  ['2027-01-01', 'feat: FireBlood, a fire and explosion studio in the browser'],
   ['2026-12-31', 'feat: SolidBlood, an open 3D studio for the web'],
   ['2026-12-31', 'feat: AnimaBlood, an open animation studio'],
   ['2026-12-31', 'feat: GifBlood, small sharp GIFs from any video'],
@@ -160,7 +161,7 @@ save('streak', svg(298, `${head(38, 'streak', 'one heartbeat a week, last 12 mon
 
 // 6. Project cards (one SVG each so every card can link to its repo)
 const wrap = (s, n) => { const out = []; let line = ''; for (const w of s.split(' ')) { if ((line + ' ' + w).trim().length > n) { out.push(line.trim()); line = w; } else line += ' ' + w; } out.push(line.trim()); return out.slice(0, 3).map((l, i, a) => (i === 2 && a.length === 3 && s.length > 3 * n ? l.slice(0, n - 1) + '…' : l)); };
-SHOTS.forEach((n) => save(`shot-${n}`, `<svg xmlns="http://www.w3.org/2000/svg" width="410" height="215" viewBox="0 0 410 215"><clipPath id="c"><rect width="410" height="215" rx="12"/></clipPath><image clip-path="url(#c)" width="410" height="215.25" href="data:image/jpeg;base64,${readFileSync(new URL(`shots/${n}.jpg`, import.meta.url), 'base64')}"/><rect x=".5" y=".5" width="409" height="214" rx="12" fill="none" stroke="${C.line}"/></svg>`));
+SHOTS.forEach(([n, w, h]) => save(`shot-${n}`, `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><clipPath id="c"><rect width="${w}" height="${h}" rx="12"/></clipPath><image clip-path="url(#c)" width="${w}" height="${h + .25}" href="data:image/jpeg;base64,${readFileSync(new URL(`shots/${n}.jpg`, import.meta.url), 'base64')}"/><rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="12" fill="none" stroke="${C.line}"/></svg>`));
 const byName = Object.fromEntries(repos.map((r) => [r.name, r]));
 const pins = PINS.map((n) => byName[n]).filter(Boolean);
 pins.forEach((r, i) => {
