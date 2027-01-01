@@ -1,31 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="338" viewBox="0 0 840 338" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="442" viewBox="0 0 840 442" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
 <style>
-.t{fill:#E6EDFF}.d{fill:#8C97B8}.b{fill:#5D80F2}.l{fill:#98B2FA}
+.t{fill:#FFF0EC}.d{fill:#B58D8D}.b{fill:#E5182B}.l{fill:#FF8A84}
 .in{opacity:0;animation:in .5s ease forwards}@keyframes in{to{opacity:1}}
 .sl{opacity:0;animation:sl .5s ease forwards}@keyframes sl{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 .pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.in,.sl,.pop,.cur,.grow{animation:none!important;opacity:1!important;transform:none!important}}
+.flow{stroke-dasharray:1 2;stroke-dashoffset:1.05;animation:flow 1.1s ease-out forwards}@keyframes flow{to{stroke-dashoffset:0}}
+.wave{animation:wave 7s linear infinite}@keyframes wave{to{transform:translateX(-140px)}}
+.drip{transform:translateY(var(--l));animation:drip 5s ease-in-out infinite alternate}@keyframes drip{to{transform:none}}
+.fall{opacity:0;transform-box:fill-box;transform-origin:top;animation:fall 5s cubic-bezier(.6,0,1,.6) 2s infinite}@keyframes fall{0%{opacity:0;transform:scale(.2)}8%{opacity:1}34%{opacity:1;transform:none}52%{opacity:1;transform:translateY(var(--h))}53%,to{opacity:0;transform:translateY(var(--h))}}
+.ring{opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 5s ease-out 2s infinite}@keyframes ring{0%,51%{opacity:0;transform:scale(.1)}54%{opacity:.9}80%,to{opacity:0;transform:scale(1)}}
+.beat{stroke-dasharray:.05 .95;stroke-dashoffset:.05;animation:beat 4.5s linear 2.4s infinite}@keyframes beat{to{stroke-dashoffset:-.95}}
+@media (prefers-reduced-motion:reduce){.in,.sl,.pop,.cur,.wave,.drip{animation:none!important;opacity:1!important;transform:none!important}.flow{animation:none;stroke-dashoffset:0}.fall,.ring,.beat{display:none}}
 </style>
-<rect x=".5" y=".5" width="839" height="337" rx="12" fill="#0C1024" stroke="#1E2747"/>
-<rect x="28" y="28" width="10" height="10" fill="#5D80F2"/><text x="46" y="38" font-size="15" font-weight="700" class="t">about</text><text x="100" y="38" font-size="13" class="d">git log --graph --oneline</text>
-<path d="M44 68V302" stroke="#273C8D" stroke-width="2"/><g class="sl" style="animation-delay:0.20s"><circle cx="44" cy="68" r="5" fill="#5D80F2" stroke="#5D80F2" stroke-width="2"/>
-<text x="62" y="72" font-size="13"><tspan fill="#5D80F2">a76c157</tspan>  <tspan fill="#98B2FA">(HEAD → main) </tspan><tspan class="t">feat: Hinglish → English translator in the browser</tspan></text><text x="812" y="72" font-size="12" text-anchor="end" class="d">2026-12-11</text></g>
-<g class="sl" style="animation-delay:0.32s"><circle cx="44" cy="94" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
-<text x="62" y="98" font-size="13"><tspan fill="#5D80F2">8232323</tspan>  <tspan class="t">feat: 11 MB NSFW image classifier for WebGPU</tspan></text><text x="812" y="98" font-size="12" text-anchor="end" class="d">2026-12-08</text></g>
-<g class="sl" style="animation-delay:0.44s"><circle cx="44" cy="120" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
-<text x="62" y="124" font-size="13"><tspan fill="#5D80F2">6263eaf</tspan>  <tspan class="t">feat: Tiny-SD text-to-image + 2x upscaling on WebGPU</tspan></text><text x="812" y="124" font-size="12" text-anchor="end" class="d">2026-12-07</text></g>
-<g class="sl" style="animation-delay:0.56s"><circle cx="44" cy="146" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
-<text x="62" y="150" font-size="13"><tspan fill="#5D80F2">c1f24ad</tspan>  <tspan class="t">launch: quietchip.com, 697 AI tools that run on your own chip</tspan></text><text x="812" y="150" font-size="12" text-anchor="end" class="d">2026-12-04</text></g>
-<g class="sl" style="animation-delay:0.68s"><circle cx="44" cy="172" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
-<text x="62" y="176" font-size="13"><tspan fill="#5D80F2">2219234</tspan>  <tspan class="t">feat: instadm, comment-to-DM for Instagram reels</tspan></text><text x="812" y="176" font-size="12" text-anchor="end" class="d">2026-11-23</text></g>
-<g class="sl" style="animation-delay:0.80s"><circle cx="44" cy="198" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
-<text x="62" y="202" font-size="13"><tspan fill="#5D80F2">976ad59</tspan>  <tspan class="t">feat: fundscope, a native macOS mutual-fund app</tspan></text><text x="812" y="202" font-size="12" text-anchor="end" class="d">2026-11-08</text></g>
-<g class="sl" style="animation-delay:0.92s"><circle cx="44" cy="224" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
-<text x="62" y="228" font-size="13"><tspan fill="#5D80F2">22d75cb</tspan>  <tspan class="t">feat: agentlaunch, a SaaS starter coding agents can work with</tspan></text><text x="812" y="228" font-size="12" text-anchor="end" class="d">2026-11-05</text></g>
-<g class="sl" style="animation-delay:1.04s"><circle cx="44" cy="250" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
-<text x="62" y="254" font-size="13"><tspan fill="#5D80F2">49fc38f</tspan>  <tspan class="t">npm: strip-debug, removes console and debugger calls</tspan></text><text x="812" y="254" font-size="12" text-anchor="end" class="d">2017-09-28</text></g>
-<g class="sl" style="animation-delay:1.16s"><circle cx="44" cy="276" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
-<text x="62" y="280" font-size="13"><tspan fill="#5D80F2">eaf695c</tspan>  <tspan class="t">css: Flat CSS3 Buttons</tspan></text><text x="812" y="280" font-size="12" text-anchor="end" class="d">2014-01-20</text></g>
-<g class="sl" style="animation-delay:1.28s"><circle cx="44" cy="302" r="5" fill="#0C1024" stroke="#5D80F2" stroke-width="2"/>
-<text x="62" y="306" font-size="13"><tspan fill="#5D80F2">920006a</tspan>  <tspan class="t">init: web developer, India</tspan></text><text x="812" y="306" font-size="12" text-anchor="end" class="d">2011-06-29</text></g></svg>
+<rect x=".5" y=".5" width="839" height="441" rx="12" fill="#0E0507" stroke="#3A1219"/>
+<path  fill="#E5182B" d="M33 23c1 4 6 7 6 11a6 6 0 0 1 -12 0c0 -4 5 -7 6 -11z"/><text x="46" y="38" font-size="15" font-weight="700" class="t">about</text><text x="100" y="38" font-size="13" class="d">git log --graph --oneline</text>
+<g fill="none" stroke-linecap="round"><path d="M44 68C44.0 81 50.6 81 50.6 94C50.6 107 48.2 107 48.2 120C48.2 133 40.0 133 40.0 146C40.0 159 37.3 159 37.3 172C37.3 185 43.8 185 43.8 198C43.8 211 50.6 211 50.6 224C50.6 237 48.4 237 48.4 250C48.4 263 40.2 263 40.2 276C40.2 289 37.2 289 37.2 302C37.2 315 43.5 315 43.5 328C43.5 341 50.5 341 50.5 354C50.5 367 48.6 367 48.6 380C48.6 393 40.4 393 40.4 406" stroke="#5E0B17" stroke-width="4"/><path class="beat" pathLength="1" d="M44 68C44.0 81 50.6 81 50.6 94C50.6 107 48.2 107 48.2 120C48.2 133 40.0 133 40.0 146C40.0 159 37.3 159 37.3 172C37.3 185 43.8 185 43.8 198C43.8 211 50.6 211 50.6 224C50.6 237 48.4 237 48.4 250C48.4 263 40.2 263 40.2 276C40.2 289 37.2 289 37.2 302C37.2 315 43.5 315 43.5 328C43.5 341 50.5 341 50.5 354C50.5 367 48.6 367 48.6 380C48.6 393 40.4 393 40.4 406" stroke="#FF8A84" stroke-width="4"/></g><g class="sl" style="animation-delay:0.20s"><circle cx="44.0" cy="68" r="5" fill="#E5182B" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="72" font-size="13"><tspan fill="#E5182B">2495154</tspan>  <tspan fill="#FF8A84">(HEAD → main) </tspan><tspan class="t">feat: SolidBlood, an open 3D studio for the web</tspan></text><text x="812" y="72" font-size="12" text-anchor="end" class="d">2026-12-31</text></g>
+<g class="sl" style="animation-delay:0.32s"><circle cx="50.6" cy="94" r="5" fill="#0E0507" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="98" font-size="13"><tspan fill="#E5182B">86d3768</tspan>  <tspan class="t">feat: AnimaBlood, an open animation studio</tspan></text><text x="812" y="98" font-size="12" text-anchor="end" class="d">2026-12-31</text></g>
+<g class="sl" style="animation-delay:0.44s"><circle cx="48.2" cy="120" r="5" fill="#0E0507" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="124" font-size="13"><tspan fill="#E5182B">dd66243</tspan>  <tspan class="t">feat: GifBlood, small sharp GIFs from any video</tspan></text><text x="812" y="124" font-size="12" text-anchor="end" class="d">2026-12-31</text></g>
+<g class="sl" style="animation-delay:0.56s"><circle cx="40.0" cy="146" r="5" fill="#0E0507" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="150" font-size="13"><tspan fill="#E5182B">e03c72e</tspan>  <tspan class="t">feat: Lighten, an image shrinker written in Blood</tspan></text><text x="812" y="150" font-size="12" text-anchor="end" class="d">2026-12-31</text></g>
+<g class="sl" style="animation-delay:0.68s"><circle cx="37.3" cy="172" r="5" fill="#0E0507" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="176" font-size="13"><tspan fill="#E5182B">a76c157</tspan>  <tspan class="t">feat: Hinglish → English translator in the browser</tspan></text><text x="812" y="176" font-size="12" text-anchor="end" class="d">2026-12-11</text></g>
+<g class="sl" style="animation-delay:0.80s"><circle cx="43.8" cy="198" r="5" fill="#0E0507" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="202" font-size="13"><tspan fill="#E5182B">8232323</tspan>  <tspan class="t">feat: 11 MB NSFW image classifier for WebGPU</tspan></text><text x="812" y="202" font-size="12" text-anchor="end" class="d">2026-12-08</text></g>
+<g class="sl" style="animation-delay:0.92s"><circle cx="50.6" cy="224" r="5" fill="#0E0507" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="228" font-size="13"><tspan fill="#E5182B">6263eaf</tspan>  <tspan class="t">feat: Tiny-SD text-to-image + 2x upscaling on WebGPU</tspan></text><text x="812" y="228" font-size="12" text-anchor="end" class="d">2026-12-07</text></g>
+<g class="sl" style="animation-delay:1.04s"><circle cx="48.4" cy="250" r="5" fill="#0E0507" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="254" font-size="13"><tspan fill="#E5182B">c1f24ad</tspan>  <tspan class="t">launch: quietchip.com, 697 AI tools that run on your own chip</tspan></text><text x="812" y="254" font-size="12" text-anchor="end" class="d">2026-12-04</text></g>
+<g class="sl" style="animation-delay:1.16s"><circle cx="40.2" cy="276" r="5" fill="#0E0507" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="280" font-size="13"><tspan fill="#E5182B">2219234</tspan>  <tspan class="t">feat: instadm, comment-to-DM for Instagram reels</tspan></text><text x="812" y="280" font-size="12" text-anchor="end" class="d">2026-11-23</text></g>
+<g class="sl" style="animation-delay:1.28s"><circle cx="37.2" cy="302" r="5" fill="#0E0507" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="306" font-size="13"><tspan fill="#E5182B">976ad59</tspan>  <tspan class="t">feat: fundscope, a native macOS mutual-fund app</tspan></text><text x="812" y="306" font-size="12" text-anchor="end" class="d">2026-11-08</text></g>
+<g class="sl" style="animation-delay:1.40s"><circle cx="43.5" cy="328" r="5" fill="#0E0507" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="332" font-size="13"><tspan fill="#E5182B">22d75cb</tspan>  <tspan class="t">feat: agentlaunch, a SaaS starter coding agents can work with</tspan></text><text x="812" y="332" font-size="12" text-anchor="end" class="d">2026-11-05</text></g>
+<g class="sl" style="animation-delay:1.52s"><circle cx="50.5" cy="354" r="5" fill="#0E0507" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="358" font-size="13"><tspan fill="#E5182B">49fc38f</tspan>  <tspan class="t">npm: strip-debug, removes console and debugger calls</tspan></text><text x="812" y="358" font-size="12" text-anchor="end" class="d">2017-09-28</text></g>
+<g class="sl" style="animation-delay:1.64s"><circle cx="48.6" cy="380" r="5" fill="#0E0507" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="384" font-size="13"><tspan fill="#E5182B">eaf695c</tspan>  <tspan class="t">css: Flat CSS3 Buttons</tspan></text><text x="812" y="384" font-size="12" text-anchor="end" class="d">2014-01-20</text></g>
+<g class="sl" style="animation-delay:1.76s"><circle cx="40.4" cy="406" r="5" fill="#0E0507" stroke="#E5182B" stroke-width="2"/>
+<text x="68" y="410" font-size="13"><tspan fill="#E5182B">920006a</tspan>  <tspan class="t">init: web developer, India</tspan></text><text x="812" y="410" font-size="12" text-anchor="end" class="d">2011-06-29</text></g></svg>
